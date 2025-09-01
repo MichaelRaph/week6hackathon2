@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Recipe Recommender</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="/static/styles.css"/>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">🍲 Recipe Recommender</div>
+    {% if not user %}
+      <form id="auth-form" class="auth">
+        <input id="email" placeholder="Email" type="email" required/>
+        <input id="password" placeholder="Password" type="password" required/>
+        <button id="btn-register" type="button">Register</button>
+        <button id="btn-login" type="button">Login</button>
+      </form>
+    {% else %}
+      <div class="welcome">
+        Signed in as <strong>{{ user.email }}</strong>
+        <span class="badge {{ 'premium' if user.role == 'premium' else 'free' }}">
+          {{ user.role|upper }}
+        </span>
+        <button id="btn-logout">Logout</button>
+      </div>
+    {% endif %}
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>Pick your ingredients</h2>
+      <div class="row">
+        <input id="ingredients" placeholder="e.g., chicken, tomatoes, onions" />
+        <button id="btn-suggest">Suggest 3 recipes</button>
+      </div>
+      <small>Powered by AI suggestions; results are saved and shown below as cards.</small>
+      <div id="paywall" class="paywall hidden">
+        <p>Your free access has ended. Upgrade to Premium to continue.</p>
+        <button id="btn-upgrade">Upgrade with IntaSend</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>My saved recipes</h2>
+      <div id="recipes" class="grid"></div>
+    </section>
+  </main>
+
+  <script>
+    window.USER = null;
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
